@@ -20,7 +20,7 @@
 <meta property="og:image:alt" content="The Gate of Spirit, a sculpture by Xikang Lai">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/fonts/jost-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/fonts/fonts.css?v=3">
+<link rel="stylesheet" href="assets/fonts/fonts.css?v=4">
 <style>
 /* Layout: four rooms of one exhibition. Works sit off-centre on a 12-column grid with labels beside them;
    each chapter opens with its own spatial composition (left, mirrored right, a navy doorway, a centred close).
@@ -767,6 +767,19 @@ html[data-room="body"]{--hue:var(--hue-body)}html[data-room="force"]{--hue:var(-
 #lb-ch{color:var(--hue,var(--mute))}
 dialog::backdrop{background:color-mix(in srgb,var(--hue,var(--paper)) 5%,var(--paper))}
 .frame:focus-visible{outline-color:var(--hue,var(--ink))}
+
+/* ---- talks and teaching ---- */
+.teach{display:grid;gap:12px;max-width:60ch;padding-top:28px;border-top:1px solid var(--line)}
+.teach-title{margin:0 0 4px;font:400 11px/1.4 var(--f-body);letter-spacing:.22em;text-transform:uppercase;color:var(--hue,var(--mute))}
+.teach-title [lang]{letter-spacing:.3em;margin-left:.6em;color:var(--mute)}
+.teach p{margin:0;font-size:15px;line-height:1.75}
+.teach p[lang]{font-size:14px;line-height:1.95;color:var(--mute)}
+.teach-ask{color:var(--ink)}
+.teach-ask [lang]{display:block;margin-top:4px;font-size:14px;color:var(--mute)}
+.teach .btn.text{border-color:var(--line);color:var(--ink)}
+.teach .btn.text:hover{border-color:var(--ink)}
+.teach .btn.text:focus-visible{outline-color:var(--ink)}
+@media (max-width:599px){.teach .btn.text{flex-direction:column;align-items:flex-start;gap:7px;border-radius:18px;padding:14px 20px;line-height:1.3}.teach .btn.text [lang]{margin-left:0}}
 </style>
 </head>
 <body>
@@ -1094,6 +1107,13 @@ dialog::backdrop{background:color-mix(in srgb,var(--hue,var(--paper)) 5%,var(--p
             <p lang="zh-Hant" class="zh-body">「賴錫康的架上雕塑作品以具象性與抒情性為其主要語言風格，尤其擅長把人體的優美體態的瞬間定格為特定的審美欣賞形象。在其作品中，人體的曲與伸、欹側與平衡、剛健與柔和、緊繃與舒鬆等形、意要素生發自然，對比映襯，融匯貫通。如《曲伸之美》、《平衡》、《釋》等代表性作品，表現了作者對人體審美的思辨性與成熟的空間造型能力。同時，作者對材質的恰當選擇和精湛的加工處理技巧也提升了作品的觀賞與收藏價值。」</p></div>
         </div>
       </details>
+      <section class="teach" id="teaching" aria-labelledby="teach-h">
+        <h3 class="teach-title" id="teach-h">Talks and teaching <span lang="zh-Hant">講座與教學</span></h3>
+        <p>Lai taught in Guangzhou for many years: at a vocational high school, then as a visiting lecturer in three-dimensional composition at the Guangzhou Academy of Fine Arts and in the foundations of sculpture at Lingnan Fine Arts College, and as a visiting professor at Guangdong Commercial College.</p>
+        <p lang="zh-Hant">賴錫康在廣州任教多年：先在職業中學，後於廣州美術學院任三維構成客座講師、於嶺南藝術學院任雕塑基本技巧客座講師，並任廣東商學院客座教授。</p>
+        <p class="teach-ask">Schools, museums and studios are welcome to write about a talk or lessons.<span lang="zh-Hant">歡迎學校、美術館與工作室來信，洽詢講座或課程。</span></p>
+        <div class="row teach-actions"><button class="btn text" type="button" id="teach-req">Ask about a talk or lessons <span lang="zh-Hant">洽詢講座或課程</span></button></div>
+      </section>
     </div>
   </section>
 </main>
@@ -1131,6 +1151,8 @@ dialog::backdrop{background:color-mix(in srgb,var(--hue,var(--paper)) 5%,var(--p
           <option value="Exhibition">An exhibition or curatorial project · 展覽與策展</option>
           <option value="Viewing">A private viewing, by appointment · 預約看作品</option>
           <option value="Commission">A commission or public artwork · 委託及公共藝術</option>
+          <option value="Talk">A talk or lecture · 講座</option>
+          <option value="Lessons">Lessons or a workshop · 課程與工作坊</option>
           <option value="Press">Press and media · 媒體採訪</option>
           <option value="Other">Something else · 其他</option>
         </select></div>
@@ -1305,7 +1327,6 @@ lb.addEventListener("close", () => { if (opener && opener.isConnected) opener.fo
 const showRoom = (() => {
   const html = document.documentElement;
   const ORDER = ["body", "force", "thresholds", "public", "about"];
-  const ROMAN = ["I", "II", "III", "IV"];
   const parts = [...document.querySelectorAll("[data-room]")];
   const links = [...document.querySelectorAll(".nav a")];
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -1323,7 +1344,7 @@ const showRoom = (() => {
     d.className = "door"; d.dataset.room = r; d.dataset.next = next || "body";
     d.setAttribute("aria-label", next ? "Next room" : "Back to the first room");
     const kicker = next ? (next === "about" ? 'Beyond the rooms<span lang="zh-Hant">展廳之外</span>'
-                                            : `Next room<span lang="zh-Hant">下一展廳</span><span class="num">${ROMAN[k + 1]} / IV</span>`)
+                                            : `Next room<span lang="zh-Hant">下一展廳</span>`)
                         : 'Back to the first room<span lang="zh-Hant">回到第一展廳</span>';
     d.innerHTML = `<p class="door-k">${kicker}</p>
       <a class="door-go" href="#${next || "body"}"><span class="door-en">${esc(t.en)}</span><span class="door-zh" lang="zh-Hant">${esc(t.zh)}</span><span class="door-arrow">${ARROW}</span></a>
@@ -1421,7 +1442,7 @@ form.addEventListener("submit", async (ev) => {
 });
 
 /* enquiry type: city and dates only where they matter */
-const WHEN = ["Exhibition", "Viewing", "Commission"];
+const WHEN = ["Exhibition", "Viewing", "Commission", "Talk", "Lessons"];
 function showWhen(){ $("cf-when").hidden = !WHEN.includes($("cf-type").value); }
 $("cf-type").addEventListener("change", showWhen); showWhen();
 function setType(v){ $("cf-type").value = v; showWhen(); }
@@ -1438,6 +1459,14 @@ $("press-copy").addEventListener("click", async e => {
   try { await navigator.clipboard.writeText(text); btn.innerHTML = 'Copied <span lang="zh-Hant">已複製</span>'; }
   catch { const r = document.createRange(); r.selectNodeContents($("press-bio")); const g = getSelection(); g.removeAllRanges(); g.addRange(r); }
   setTimeout(() => { btn.innerHTML = html; }, 2400);
+});
+
+/* talks and teaching: asks, not bookings */
+$("teach-req").addEventListener("click", () => {
+  setType("Talk");
+  if (!$("cf-subject").value) $("cf-subject").value = "A talk or lessons";
+  $("cf").scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  setTimeout(() => $("cf-name").focus({ preventScroll: true }), 500);
 });
 
 /* top bar: steps aside while you read, returns when you scroll back up */
