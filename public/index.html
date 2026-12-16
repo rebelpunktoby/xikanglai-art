@@ -14,10 +14,13 @@
 <meta property="og:title" content="Xikang Lai 賴錫康 · Sculpture">
 <meta property="og:description" content="Artist, sculptor and educator, Guangzhou. Selected works in four chapters, with the stories behind them.">
 <meta property="og:url" content="https://xikanglai.art/">
-<meta property="og:image" content="https://xikanglai.art/assets/img/gate-of-spirit.jpg">
+<meta property="og:image" content="https://xikanglai.art/assets/img/share.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The Gate of Spirit, a sculpture by Xikang Lai">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" href="assets/fonts/jost-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/fonts/fonts.css?v=2">
 <style>
 /* Layout: four rooms of one exhibition. Works sit off-centre on a 12-column grid with labels beside them;
    each chapter opens with its own spatial composition (left, mirrored right, a navy doorway, a centred close).
@@ -754,6 +757,16 @@ html[data-room="body"]{--hue:var(--hue-body)}html[data-room="force"]{--hue:var(-
 .door-go:hover .door-arrow,.door-go:focus-visible .door-arrow{background:var(--glow);border-color:var(--glow);color:var(--paper)}
 .nav a.on::after{background:var(--hue,currentColor)}
 ::selection{background:color-mix(in srgb,var(--hue,#433d80) 26%,transparent)}
+
+/* ---- Fable pass: the room's colour, carried inside the room ---- */
+.btn.text{text-decoration:none;display:inline-flex;align-items:center}
+.ch-in::before{background:linear-gradient(to right,var(--hue,var(--line)) 0,var(--hue,var(--line)) clamp(40px,6vw,88px),var(--line) clamp(40px,6vw,88px))}
+.story-cue{border-bottom-color:color-mix(in srgb,var(--hue,var(--line)) 55%,var(--line))}
+.story-cue:hover{border-color:var(--hue,var(--ink))}
+.group-title::before,.series-title::before{content:"";display:block;width:28px;height:1px;background:var(--hue,var(--line));margin-bottom:14px}
+#lb-ch{color:var(--hue,var(--mute))}
+dialog::backdrop{background:color-mix(in srgb,var(--hue,var(--paper)) 5%,var(--paper))}
+.frame:focus-visible{outline-color:var(--hue,var(--ink))}
 </style>
 </head>
 <body>
@@ -1103,7 +1116,8 @@ html[data-room="body"]{--hue:var(--hue-body)}html[data-room="force"]{--hue:var(-
         <p class="press-kit">On request: high-resolution images with captions, a CV in English and Chinese, and the selected-works catalogue.<span lang="zh-Hant">可應索提供：高解析度作品圖（附說明）、中英文履歷及作品選集。</span></p>
         <div class="row press-actions">
           <button class="btn text" type="button" id="press-req">Request press materials <span lang="zh-Hant">索取資料</span></button>
-          <button class="btn text" type="button" id="press-copy">Copy short bio <span lang="zh-Hant">複製簡介</span></button>
+          <a class="btn text" href="press.html">Press sheet <span lang="zh-Hant">媒體資料</span></a>
+        <button class="btn text" type="button" id="press-copy">Copy short bio <span lang="zh-Hant">複製簡介</span></button>
         </div>
       </div>
     </div>
